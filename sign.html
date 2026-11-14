@@ -39,7 +39,43 @@
     html {
       scroll-behavior: smooth;
     }
+/* cursor dot  */
+body {
+  cursor: none; 
+  background: #0a0a0a;
+  height: 100vh;
+}
 
+.cursor-dot {
+  width: 11px;
+  height: 11px;
+  background: #00e5ff;
+  position: fixed;
+  top: 0; left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.cursor-outline {
+  width: 45px;
+  height: 45px;
+  border: 2px solid rgba(0, 229, 255, 0.18);
+  position: fixed;
+  top: 0; left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transition: width 0.2s, height 0.2s, background 0.2s;
+}
+
+/*   cursor hover  */
+.cursor-outline.hover {
+  width: 55px;
+  height: 55px;
+  background: rgba(255,255,255,0.1);
+  border-color: white;
+}
 
     body {
       background:
@@ -625,7 +661,7 @@ footer span {
 
               <p>
                 Open for freelance projects and
-                frontend development opportunities.
+                full stack development opportunities.
               </p>
 
             </div>
@@ -759,8 +795,7 @@ footer span {
           </a>
 
           <p class="mb-3">
-            Frontend Developer focused on creating
-            clean, responsive and user-friendly websites.
+            Full-Stack Developer creating clean, responsive and user-friendly websites.
           </p>
 
           <p class="mb-0">
@@ -945,7 +980,7 @@ footer span {
         </p>
 
         <p class="mb-0">
-          Built with HTML, CSS, JavaScript & Bootstrap.
+          Built with HTML, CSS, JS, Bootstrap, PHP, and SQL.
         </p>
 
       </div>
@@ -953,7 +988,9 @@ footer span {
     </div>
 
   </footer>
-
+<div class="cursor-dot"></div>
+<div class="cursor-outline"></div>
+<a href="#"></a>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
@@ -963,6 +1000,42 @@ footer span {
   </script>
 
   <script>
+
+const dot = document.querySelector(".cursor-dot");
+const outline = document.querySelector(".cursor-outline");
+
+let mouseX = 0, mouseY = 0;
+let outlineX = 0, outlineY = 0;
+
+// mouse move par position lo
+window.addEventListener("mousemove", (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  
+  // dot direct follow karega
+  dot.style.left = `${mouseX}px`;
+  dot.style.top = `${mouseY}px`;
+});
+
+// outline smooth follow karega - yehi asal effect hai
+function animateOutline() {
+  // lerp = smooth karne ke liye
+  outlineX += (mouseX - outlineX) * 0.15;
+  outlineY += (mouseY - outlineY) * 0.15;
+
+  outline.style.left = `${outlineX - 15}px`;
+  outline.style.top = `${outlineY - 15}px`;
+  
+  requestAnimationFrame(animateOutline);
+}
+animateOutline();
+
+// hover effect
+document.querySelectorAll("a, button").forEach(el => {
+  el.addEventListener("mouseenter", () => outline.classList.add("hover"));
+  el.addEventListener("mouseleave", () => outline.classList.remove("hover"));
+});
+
     document.querySelector("form").addEventListener("submit", function (e) {
   e.preventDefault();
 

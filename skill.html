@@ -36,7 +36,43 @@
     }
 
 /* ===== BODY ===== */
+/* cursor dot  */
+body {
+  cursor: none; 
+  background: #0a0a0a;
+  height: 100vh;
+}
 
+.cursor-dot {
+  width: 11px;
+  height: 11px;
+  background: #00e5ff;
+  position: fixed;
+  top: 0; left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.cursor-outline {
+  width: 45px;
+  height: 45px;
+  border: 2px solid rgba(0, 229, 255, 0.18);
+  position: fixed;
+  top: 0; left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transition: width 0.2s, height 0.2s, background 0.2s;
+}
+
+/*   cursor hover  */
+.cursor-outline.hover {
+  width: 55px;
+  height: 55px;
+  background: rgba(255,255,255,0.1);
+  border-color: white;
+}
 body {
   background: radial-gradient(
     circle at 50% 15%,
@@ -743,9 +779,7 @@ body {
 </nav>
 
 
-<!-- =========================
-     SKILLS SECTION YAHAN BANAO
-     ========================= -->
+
 
   <div class="section1">
     <h1 class="myskill">
@@ -764,7 +798,7 @@ body {
     <div class="box5 "><span>GIT & GITHUB</span></div>
           <div class="box1 "><span>SQL</span></div>
           <div class="box5 "><span>PHP</span></div>
-          <div class="box5"><span>GSAP</span></div>
+          
 
   </div>
   </div>
@@ -775,19 +809,18 @@ body {
 
   <div id="card1" class="card1">
     <img src="web.png" alt="frontend development">
-    <h3>Frontend Development</h3>
-    <p>Building modern and responsive websites using HTML, CSS, JavaScript, and Bootstrap with a focus on clean and functional interfaces.</p>
+    <h3>Full-Stack Development</h3>
+    <p>Building responsive websites with modern frontend designs, PHP backend functionality, and SQL database integration.</p>
   </div>
   <div id="card2" class="card2">
     <img src="responsive.png" alt="responsive design">
-    <h3>Responsive Design</h3>
-    <p>Creating websites that adapt to different screen sizes and devices, ensuring a consistent user experience across platforms.</p>
+    <h3>Responsive Web Development</h3>
+    <p>Developing mobile-friendly websites that deliver smooth and consistent experiences across all devices.</p>
   </div>
   <div id="card3" class="card3">
     <img src="ui.png" alt="UI & Visual Design">
-    <h3>UI & Visual Design</h3>
-    <p>Designing clean and engaging interfaces with thoughtful layouts, typography, colors, and visual elements.</p>
-
+    <h3>UI & Frontend Design</h3>
+<p>Creating clean, modern, and user-friendly interfaces with attractive layouts, consistent typography, colors, and interactive elements.</p>
   </div>
   <div id="card4" class="card4">
     
@@ -880,8 +913,7 @@ body {
         </a>
 
         <p class="mb-3">
-          Frontend Developer focused on creating
-          clean, responsive and user-friendly websites.
+          Full-Stack Developer creating clean, responsive and user-friendly websites.
         </p>
 
         <p class="mb-0">Karachi, Pakistan</p>
@@ -1003,7 +1035,7 @@ body {
       </p>
 
       <p class="mb-0">
-        Built with HTML, CSS, JavaScript & Bootstrap.
+        Built with HTML, CSS, JS, Bootstrap, SQL & PHP.
       </p>
 
     </div>
@@ -1011,10 +1043,14 @@ body {
   </div>
 
 </footer>
+<div class="cursor-dot"></div>
+<div class="cursor-outline"></div>
+<a href="#"></a>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/gsap.min.js"></script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/ScrollTrigger.min.js"></script>
-
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 <script src="js.js"></script>
 </body>
 </html>

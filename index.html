@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Muhammad Sarfaraz is a passionate Web Developer skilled in HTML, CSS, Bootstrap, JavaScript, PHP, and SQL. Explore my skills and projects.">
 
     <title>Home</title>
 
@@ -62,18 +63,6 @@
         font-family: "Orbitron", sans-serif;
         letter-spacing: 0.5px;
       }
-
-      /* @keyframes slideLeft {
-        from {
-          transform: translateX(-100px);
-          opacity: 0;
-        }
-
-        to {
-          transform: translateX(0);
-          opacity: 1;
-        }
-      } */
 
       .buu {
         transition: transform 0.3s ease;
@@ -183,6 +172,31 @@
       .text-body-emphasis {
         color: var(--text) !important;
       }
+      .cursor {
+        display: inline-block;
+        animation: blink 0.7s infinite;
+        color: white;
+      }
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0;
+        }
+      }
+      #typed-text {
+        color: var(--primary);
+        font-weight: bold;
+
+        margin-bottom: 1rem;
+      }
+      .type {
+        font-family: "Orbitron", sans-serif;
+
+        margin-bottom: 1rem;
+      }
 
       .btn-success {
         --bs-btn-color: #031014;
@@ -247,11 +261,53 @@
       .blue {
         color: #00e5ff;
       }
-     footer li,
-footer span {
-  overflow-wrap: anywhere;
-  word-break: break-word;
-}
+      footer li,
+      footer span {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+      /* cursor dot  */
+      body {
+        cursor: none;
+        background: #0a0a0a;
+        height: 100vh;
+      }
+
+      .cursor-dot {
+        width: 11px;
+        height: 11px;
+        background: #00e5ff;
+        position: fixed;
+        top: 0;
+        left: 0;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+      }
+
+      .cursor-outline {
+        width: 45px;
+        height: 45px;
+        border: 2px solid rgba(0, 229, 255, 0.18);
+        position: fixed;
+        top: 0;
+        left: 0;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        transition:
+          width 0.2s,
+          height 0.2s,
+          background 0.2s;
+      }
+
+     
+      .cursor-outline.hover {
+        width: 55px;
+        height: 55px;
+        background: rgba(255, 255, 255, 0.1);
+        border-color: white;
+      }
     </style>
   </head>
 
@@ -272,15 +328,17 @@ footer span {
           <span class="logo-symbol">/&gt;</span>
         </a>
 
-       <button class="navbar-toggler"
-        type="button"
-        data-bs-toggle="collapse"
-        data-bs-target="#navbarNav"
-        aria-controls="navbarNav"
-        aria-expanded="false"
-        aria-label="Toggle navigation">
-    <span class="navbar-toggler-icon"></span>
-</button>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
 
         <div class="collapse navbar-collapse" id="navbarNav">
           <ul class="navbar-nav ms-auto">
@@ -334,11 +392,12 @@ footer span {
             <br />
           </h1>
 
-          <p class="fs-3 fw-bold opac blue">Frontend Web Developer</p>
-
+          <h2 class="type">
+            I'm a <span id="typed-text"></span><span class="cursor">|</span>
+          </h2>
           <p class="lead opac">
-            I build responsive and modern websites using HTML, CSS, Bootstrap
-            and JavaScript.
+            I build responsive full-stack websites using HTML, CSS, Bootstrap,
+            JavaScript, PHP and SQL.
           </p>
 
           <div class="d-grid gap-2 d-md-flex justify-content-md-start">
@@ -369,16 +428,14 @@ footer span {
     <footer class="py-5 bg-success text-white">
       <div class="container">
         <div class="row g-4">
-          <!-- Portfolio Info -->
-
           <div class="col-12 col-md-4">
             <a href="index.html" class="text-white text-decoration-none">
               <h3 class="fw-bold mb-3 opac">MS.Coder</h3>
             </a>
 
             <p class="mb-3">
-              Frontend Developer focused on creating clean, responsive and
-              user-friendly websites.
+              Full-Stack Developer creating clean, responsive and user-friendly
+              websites.
             </p>
 
             <p class="mb-0">Karachi, Pakistan</p>
@@ -491,8 +548,6 @@ footer span {
 
         <hr class="my-4" />
 
-        <!-- Footer Bottom -->
-
         <div
           class="d-flex flex-column flex-md-row justify-content-between align-items-center"
         >
@@ -500,37 +555,115 @@ footer span {
             © 2025–2026 M.Sarfaraz. All rights reserved.
           </p>
 
-          <p class="mb-0">Built with HTML, CSS, JavaScript & Bootstrap.</p>
+          <p class="mb-0">Built with HTML, CSS, JS, Bootstrap, Sql & Php .</p>
         </div>
       </div>
     </footer>
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+    <a href="#"></a>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/gsap.min.js"></script>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/ScrollTrigger.min.js"></script>
-<script>
-window.addEventListener("load", () => {
-  gsap.from("body", {
-    opacity: 0,
-    duration: 1,
-    ease: "power3.out"
-  });
-});
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/ScrollTrigger.min.js"></script>
+    <script>
+      const texts = [
+        "Full Stack Developer",
+        "Frontend Developer",
+        "Backend Developer",
+      ];
+      let count = 0;
+      let index = 0;
+      let currentText = "";
+      let isDeleting = false;
+      let speed = 100;
 
-gsap.from("nav.navbar", {
-  y: -30,
-  opacity: 0,
-  delay:0.3,
-  duration: 0.8,
-  ease: "power3.out"
-});
-gsap.from(".opac", {
-  y: 20,
-  opacity: 0,
-  duration: 1.3,
-  ease: "power3.out",
-  stagger: 0.2
-});
-</script>
+      function type() {
+        const fullText = texts[count];
+
+        if (isDeleting) {
+          currentText = fullText.substring(0, index - 1);
+          index--;
+          speed = 50;
+        } else {
+          currentText = fullText.substring(0, index + 1);
+          index++;
+          speed = 120;
+        }
+
+        document.getElementById("typed-text").innerHTML = currentText;
+
+        if (!isDeleting && currentText === fullText) {
+          speed = 2000;
+          isDeleting = true;
+        } else if (isDeleting && currentText === "") {
+          isDeleting = false;
+          count = (count + 1) % texts.length;
+          speed = 500;
+        }
+
+        setTimeout(type, speed);
+      }
+
+      type();
+
+      window.addEventListener("load", () => {
+        gsap.from("body", {
+          opacity: 0,
+          duration: 1,
+          ease: "power3.out",
+        });
+      });
+
+      gsap.from("nav.navbar", {
+        y: -30,
+        opacity: 0,
+        delay: 0.3,
+        duration: 0.8,
+        ease: "power3.out",
+      });
+      gsap.from(".opac", {
+        y: 20,
+        opacity: 0,
+        duration: 1.3,
+        ease: "power3.out",
+        stagger: 0.2,
+      });
+      const dot = document.querySelector(".cursor-dot");
+      const outline = document.querySelector(".cursor-outline");
+
+      let mouseX = 0,
+        mouseY = 0;
+      let outlineX = 0,
+        outlineY = 0;
+
+      window.addEventListener("mousemove", (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+
+        dot.style.left = `${mouseX}px`;
+        dot.style.top = `${mouseY}px`;
+      });
+
+      function animateOutline() {
+        outlineX += (mouseX - outlineX) * 0.15;
+        outlineY += (mouseY - outlineY) * 0.15;
+
+        outline.style.left = `${outlineX - 15}px`;
+        outline.style.top = `${outlineY - 15}px`;
+
+        requestAnimationFrame(animateOutline);
+      }
+      animateOutline();
+
+      // hover effect
+      document.querySelectorAll("a, button").forEach((el) => {
+        el.addEventListener("mouseenter", () => outline.classList.add("hover"));
+        el.addEventListener("mouseleave", () =>
+          outline.classList.remove("hover"),
+        );
+      });
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>

@@ -1,4 +1,38 @@
 
+const dot = document.querySelector(".cursor-dot");
+const outline = document.querySelector(".cursor-outline");
+
+let mouseX = 0, mouseY = 0;
+let outlineX = 0, outlineY = 0;
+
+// mouse move par position lo
+window.addEventListener("mousemove", (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  
+  // dot direct follow karega
+  dot.style.left = `${mouseX}px`;
+  dot.style.top = `${mouseY}px`;
+});
+
+// outline smooth follow karega - yehi asal effect hai
+function animateOutline() {
+  // lerp = smooth karne ke liye
+  outlineX += (mouseX - outlineX) * 0.15;
+  outlineY += (mouseY - outlineY) * 0.15;
+
+  outline.style.left = `${outlineX - 15}px`;
+  outline.style.top = `${outlineY - 15}px`;
+  
+  requestAnimationFrame(animateOutline);
+}
+animateOutline();
+
+// hover effect
+document.querySelectorAll("a, button").forEach(el => {
+  el.addEventListener("mouseenter", () => outline.classList.add("hover"));
+  el.addEventListener("mouseleave", () => outline.classList.remove("hover"));
+});
 gsap.registerPlugin(ScrollTrigger);
 
 gsap.from("#card1", {
